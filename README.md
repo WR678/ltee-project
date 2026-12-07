@@ -1,5 +1,6 @@
 # LTEE variant calling
 
+[![Reproduce](https://github.com/WR678/ltee-project/actions/workflows/reproduce.yml/badge.svg)](https://github.com/WR678/ltee-project/actions/workflows/reproduce.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24535626.svg)](https://doi.org/10.5281/zenodo.24535626)
 
 Variant calling on three *E. coli* clones from population Ara-3 of Richard
@@ -32,7 +33,11 @@ pixi run reproduce
 
 `pixi run reproduce` installs the exact software versions in `pixi.lock`,
 downloads the raw data and checks its checksums, runs the Snakemake workflow
-and renders the report. A GitHub Action runs the same command on every push.
+and renders the report to `reports/ltee-report.html` (see [Outputs](#outputs)).
+A GitHub Action runs the same command on every push. Without access to
+`cdn.jsdelivr.net`, Quarto warns that it cannot fetch some scripts; the warning
+can be ignored, because the report still renders and the results do not
+depend on it.
 
 Other entry points: `pixi run run-nextflow` (the same pipeline in Nextflow),
 `pixi run compare-workflows` (checks that both give identical variant calls),
